@@ -3414,6 +3414,8 @@ export const en = {
         scrollHalfPageUp: "Scroll half a page up",
         scrollToTop: "Scroll to top",
         scrollToBottom: "Scroll to bottom",
+        forkInNewTab: "Fork in a new tab",
+        forkInNewWorkspace: "Fork in a new workspace",
         switchProject: "Switch project",
       },
       helpNotes: {

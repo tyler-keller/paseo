@@ -3282,6 +3282,8 @@ export const ja: TranslationResources = {
         scrollHalfPageUp: "半ページ上にスクロール",
         scrollToTop: "先頭へスクロール",
         scrollToBottom: "末尾へスクロール",
+        forkInNewTab: "新しいタブにフォーク",
+        forkInNewWorkspace: "新しいワークスペースにフォーク",
         switchProject: "プロジェクトを切り替え",
       },
       helpNotes: {

@@ -3311,6 +3311,8 @@ export const ru: TranslationResources = {
         scrollHalfPageUp: "Прокрутить на полстраницы вверх",
         scrollToTop: "Прокрутить в начало",
         scrollToBottom: "Прокрутить в конец",
+        forkInNewTab: "Создать форк в новой вкладке",
+        forkInNewWorkspace: "Создать форк в новом рабочем пространстве",
         switchProject: "Сменить проект",
       },
       helpNotes: {

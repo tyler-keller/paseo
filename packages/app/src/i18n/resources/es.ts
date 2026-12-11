@@ -3323,6 +3323,8 @@ export const es: TranslationResources = {
         scrollHalfPageUp: "Desplazar media página hacia arriba",
         scrollToTop: "Ir al principio",
         scrollToBottom: "Ir al final",
+        forkInNewTab: "Bifurcar en una pestaña nueva",
+        forkInNewWorkspace: "Bifurcar en un espacio de trabajo nuevo",
         switchProject: "Cambiar proyecto",
       },
       helpNotes: {

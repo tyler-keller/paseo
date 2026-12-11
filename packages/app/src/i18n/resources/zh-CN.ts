@@ -3216,6 +3216,8 @@ export const zhCN: TranslationResources = {
         scrollHalfPageUp: "向上滚动半页",
         scrollToTop: "滚动到顶部",
         scrollToBottom: "滚动到底部",
+        forkInNewTab: "分叉到新标签页",
+        forkInNewWorkspace: "分叉到新工作区",
         switchProject: "切换项目",
       },
       helpNotes: {

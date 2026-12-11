@@ -601,6 +601,18 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     when: { commandCenter: false, focusScope: "other" },
   },
   {
+    id: "agent-fork-tab-n-t",
+    actionId: "paseo/agent.fork.tab",
+    combo: "N T",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "agent-fork-workspace-n-w",
+    actionId: "paseo/agent.fork.workspace",
+    combo: "N W",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
     id: "view-scroll-down-j",
     actionId: "paseo/view.scroll.down",
     combo: "J",

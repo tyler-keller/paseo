@@ -3304,6 +3304,8 @@ export const ptBR: TranslationResources = {
         scrollHalfPageUp: "Rolar meia página para cima",
         scrollToTop: "Rolar para o topo",
         scrollToBottom: "Rolar para o fim",
+        forkInNewTab: "Bifurcar em uma nova aba",
+        forkInNewWorkspace: "Bifurcar em um novo workspace",
         switchProject: "Trocar projeto",
       },
       helpNotes: {

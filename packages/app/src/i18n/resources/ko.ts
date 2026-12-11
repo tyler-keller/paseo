@@ -3333,6 +3333,8 @@ export const ko: TranslationResources = {
         scrollHalfPageUp: "반 페이지 위로 스크롤",
         scrollToTop: "맨 위로 스크롤",
         scrollToBottom: "맨 아래로 스크롤",
+        forkInNewTab: "새 탭으로 분기",
+        forkInNewWorkspace: "새 워크스페이스로 분기",
         switchProject: "프로젝트 전환",
       },
       helpNotes: {

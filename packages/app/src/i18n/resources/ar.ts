@@ -3294,6 +3294,8 @@ export const ar: TranslationResources = {
         scrollHalfPageUp: "التمرير نصف صفحة لأعلى",
         scrollToTop: "التمرير إلى الأعلى",
         scrollToBottom: "التمرير إلى الأسفل",
+        forkInNewTab: "تفريع في تبويب جديد",
+        forkInNewWorkspace: "تفريع في مساحة عمل جديدة",
         switchProject: "تبديل المشروع",
       },
       helpNotes: {

@@ -209,6 +209,9 @@ import { normalizeNativePastedImages, type NativePastedFile } from "./native-pas
 import { PluginResourceAttachmentPill, usePluginAttachmentPicker } from "@/plugins";
 import { resolveClientSlashCommand, type ClientSlashCommand } from "@/client-slash-commands";
 import { focusedElementTakesEnter, leaveMessageInput } from "@/keyboard-navigation";
+import { useForkAgent } from "@/hooks/use-fork-agent";
+import { useStableEvent } from "@/hooks/use-stable-event";
+import type { AssistantForkTarget } from "@/components/assistant-fork-menu";
 import {
   appendWorkspaceFileAttachment,
   getWorkspaceFileAttachmentKey,
@@ -595,6 +598,8 @@ const COMPOSER_KEYBOARD_ACTIONS = [
   "paseo/message-input.focus",
   "paseo/message-input.leave",
   "paseo/message-input.return",
+  "paseo/agent.fork.tab",
+  "paseo/agent.fork.workspace",
   "paseo/message-input.dictation-toggle",
   "paseo/message-input.dictation-confirm",
   "paseo/message-input.voice-toggle",
@@ -608,6 +613,7 @@ interface ComposerKeyboardActionArgs {
   isConnected: boolean;
   handleCancelAgent: () => void;
   focusMessageInputForKeyboardAction: () => void;
+  forkFromKeyboard: (target: AssistantForkTarget) => void | ActionDeclined;
 }
 
 function interruptFromKeyboard(args: ComposerKeyboardActionArgs): void | ActionDeclined {
@@ -653,6 +659,11 @@ function runComposerKeyboardAction(
 
   if (invocation.actionId === "paseo/message-input.return") {
     return returnToComposerInput(args);
+  }
+
+  if (invocation.actionId === "paseo/agent.fork.tab") return args.forkFromKeyboard("tab");
+  if (invocation.actionId === "paseo/agent.fork.workspace") {
+    return args.forkFromKeyboard("workspace");
   }
 
   const passthroughAction = resolveMessageInputPassthroughAction(invocation.actionId);
@@ -1444,6 +1455,23 @@ function ComposerContentImpl({
     },
     [onChangeText, textSource],
   );
+  const forkAgent = useForkAgent({ serverId, toast });
+  // N T / N W fork everything up to now and move what is typed here into the fork's input.
+  const forkFromKeyboard = useStableEvent((target: AssistantForkTarget): void | ActionDeclined => {
+    const agent = useSessionStore.getState().sessions[serverId]?.agents?.get(agentId);
+    if (!agent) return DECLINED;
+    const carryText = textSource.getSnapshot();
+    void (async () => {
+      const forked = await forkAgent({
+        agentId,
+        agent,
+        workspaceId: agent.workspaceId ?? workspaceId ?? undefined,
+        target,
+        carryText,
+      });
+      if (forked && carryText) replaceUserInput("");
+    })();
+  });
   const isInputLive = useIsInputLive(messageInputRef);
   const isPanelActive = useRetainedPanelActive();
   const { isActiveComposer, reportInputFocus } = useComposerKeyboardScope();
@@ -2667,6 +2695,7 @@ function ComposerContentImpl({
         isConnected={isConnected}
         handleCancelAgent={handleCancelAgent}
         focusMessageInputForKeyboardAction={focusMessageInputForKeyboardAction}
+        forkFromKeyboard={forkFromKeyboard}
       />
       <View
         style={

@@ -213,6 +213,11 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
         labelKey: "settings.shortcuts.help.returnToMessageInput",
       },
       { actionId: "paseo/agent.interrupt", labelKey: "settings.shortcuts.help.interruptAgent" },
+      { actionId: "paseo/agent.fork.tab", labelKey: "settings.shortcuts.help.forkInNewTab" },
+      {
+        actionId: "paseo/agent.fork.workspace",
+        labelKey: "settings.shortcuts.help.forkInNewWorkspace",
+      },
       {
         actionId: "paseo/message-input.voice-mute-toggle",
         labelKey: "settings.shortcuts.help.muteUnmuteVoiceMode",

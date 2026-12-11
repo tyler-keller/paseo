@@ -3325,6 +3325,8 @@ export const fr: TranslationResources = {
         scrollHalfPageUp: "Défiler d’une demi-page vers le haut",
         scrollToTop: "Aller en haut",
         scrollToBottom: "Aller en bas",
+        forkInNewTab: "Forker dans un nouvel onglet",
+        forkInNewWorkspace: "Forker dans un nouvel espace de travail",
         switchProject: "Changer de projet",
       },
       helpNotes: {

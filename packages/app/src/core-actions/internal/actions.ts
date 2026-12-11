@@ -98,6 +98,8 @@ export const CORE_ACTIONS: readonly CoreActionDefinition[] = [
 
   // Composer
   { id: "paseo/agent.interrupt", title: "Interrupt agent", context: "agent" },
+  { id: "paseo/agent.fork.tab", title: "Fork in a new tab", context: "agent" },
+  { id: "paseo/agent.fork.workspace", title: "Fork in a new workspace", context: "agent" },
   { id: "paseo/message-input.focus", title: "Focus message input", context: "agent" },
   { id: "paseo/message-input.leave", title: "Leave message input", context: "agent" },
   { id: "paseo/message-input.return", title: "Return to message input", context: "agent" },

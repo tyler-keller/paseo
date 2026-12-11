@@ -10,7 +10,12 @@ import type { ToastApi } from "@/components/toast-host";
 import type { AgentScreenAgent } from "@/hooks/use-agent-screen-state-machine";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import { useHostFeature } from "@/runtime/host-features";
-import { generateDraftId } from "@/stores/draft-keys";
+import {
+  buildDraftStoreKey,
+  buildNewWorkspaceDraftKey,
+  generateDraftId,
+} from "@/stores/draft-keys";
+import { useDraftStore } from "@/stores/draft-store";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { useSessionStore } from "@/stores/session-store";
 import {
@@ -57,6 +62,8 @@ export interface ForkAgentRequest {
   workspaceId?: string;
   target: AssistantForkTarget;
   boundary?: ForkAgentBoundary;
+  /** Text to put in the fork's message input, such as what the source input held. */
+  carryText?: string;
 }
 
 export interface UseForkAgentInput {
@@ -120,18 +127,18 @@ function buildForkDraftTabTarget(
  */
 export function useForkAgent(
   input: UseForkAgentInput,
-): (request: ForkAgentRequest) => Promise<void> {
+): (request: ForkAgentRequest) => Promise<boolean> {
   const { serverId, toast, readOnly = false } = input;
   const { t } = useTranslation();
   const router = useRouter();
   const client = useSessionStore((state) => state.sessions[serverId]?.client ?? null);
   const supportsAgentForkContext = useHostFeature(serverId, "agentForkContext") && !readOnly;
 
-  return useStableEvent(async ({ agentId, agent, workspaceId, target, boundary }) => {
+  return useStableEvent(async ({ agentId, agent, workspaceId, target, boundary, carryText }) => {
     try {
       if (!supportsAgentForkContext) {
         toast?.error(t("message.actions.forkUnavailable"));
-        return;
+        return false;
       }
       if (!client) {
         throw new Error(t("workspace.terminal.hostDisconnected"));
@@ -151,6 +158,16 @@ export function useForkAgent(
           scopeKey: buildDraftWorkspaceAttachmentScopeKey(draftId),
           attachments: [attachment],
         });
+        // Seeded before the draft's input mounts, which then shows it as its starting text.
+        if (carryText) {
+          useDraftStore.getState().editDraftText({
+            draftKey:
+              target === "tab"
+                ? buildDraftStoreKey({ serverId, agentId, draftId })
+                : buildNewWorkspaceDraftKey(draftId),
+            text: carryText,
+          });
+        }
         return draftId;
       };
 
@@ -164,7 +181,7 @@ export function useForkAgent(
           workspaceId,
           target: buildForkDraftTabTarget(draftSetup, draftId),
         });
-        return;
+        return true;
       }
 
       const draftId = await prepareForkDraft();
@@ -186,8 +203,10 @@ export function useForkAgent(
           draftId,
         }),
       );
+      return true;
     } catch (error) {
       toast?.error(toErrorMessage(error) || t("message.actions.forkFailed"));
+      return false;
     }
   });
 }
