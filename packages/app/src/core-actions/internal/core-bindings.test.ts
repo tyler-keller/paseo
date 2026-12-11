@@ -399,12 +399,42 @@ describe("keyboard-shortcuts", () => {
       action: "paseo/message-input.voice-mute-toggle",
     },
     {
-      name: "routes Escape to agent interrupt outside terminal focus",
+      name: "routes Escape in the message input to leaving it first",
       event: { key: "Escape", code: "Escape" },
       context: { focusScope: "message-input" },
+      action: "paseo/message-input.leave",
+    },
+    {
+      name: "routes Escape outside the message input to agent interrupt",
+      event: { key: "Escape", code: "Escape" },
+      context: { focusScope: "other" },
       action: "paseo/agent.interrupt",
       preventDefault: false,
       stopPropagation: false,
+    },
+    {
+      name: "routes J outside text fields to scroll down",
+      event: { key: "j", code: "KeyJ" },
+      context: { focusScope: "other" },
+      action: "paseo/view.scroll.down",
+    },
+    {
+      name: "routes K outside text fields to scroll up",
+      event: { key: "k", code: "KeyK" },
+      context: { focusScope: "other" },
+      action: "paseo/view.scroll.up",
+    },
+    {
+      name: "routes Shift+G outside text fields to scroll to bottom",
+      event: { key: "G", code: "KeyG", shiftKey: true },
+      context: { focusScope: "other" },
+      action: "paseo/view.scroll.bottom",
+    },
+    {
+      name: "routes F outside text fields to keyboard hints",
+      event: { key: "f", code: "KeyF" },
+      context: { focusScope: "other" },
+      action: "paseo/hints.show",
     },
     // macOS rewrites event.key when Option is held (Option+T -> "†",
     // Option+[ -> "“", Option+Shift+W -> "„", etc.). Every Alt-bound
@@ -487,6 +517,19 @@ describe("keyboard-shortcuts", () => {
       },
     );
   });
+
+  it.each(["editable", "message-input", "terminal"] as const)(
+    "leaves J, K and F to the focused %s",
+    (focusScope) => {
+      for (const [key, code] of [
+        ["j", "KeyJ"],
+        ["k", "KeyK"],
+        ["f", "KeyF"],
+      ] as const) {
+        expectNoShortcutResolution({ event: { key, code }, context: { focusScope } });
+      }
+    },
+  );
 
   it("leaves Escape to an editable field", () => {
     expectNoShortcutResolution({

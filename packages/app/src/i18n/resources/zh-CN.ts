@@ -3158,6 +3158,7 @@ export const zhCN: TranslationResources = {
         workspaces: "项目和工作区",
         tabsPanes: "标签和窗格",
         layout: "布局",
+        navigation: "导航",
         agentInput: "Agent 输入",
       },
       help: {
@@ -3206,6 +3207,15 @@ export const zhCN: TranslationResources = {
         sendMessage: "发送消息",
         queueMessage: "消息排队",
         muteUnmuteVoiceMode: "静音/取消静音语音模式",
+        leaveMessageInput: "离开消息输入框",
+        returnToMessageInput: "返回消息输入框",
+        clickWithHints: "使用键盘提示点击",
+        scrollDown: "向下滚动",
+        scrollUp: "向上滚动",
+        scrollHalfPageDown: "向下滚动半页",
+        scrollHalfPageUp: "向上滚动半页",
+        scrollToTop: "滚动到顶部",
+        scrollToBottom: "滚动到底部",
         switchProject: "切换项目",
       },
       helpNotes: {

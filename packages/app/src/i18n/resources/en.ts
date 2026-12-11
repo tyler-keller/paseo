@@ -3356,6 +3356,7 @@ export const en = {
         workspaces: "Projects & Workspaces",
         tabsPanes: "Tabs & Panes",
         layout: "Layout",
+        navigation: "Navigation",
         agentInput: "Agent Input",
       },
       help: {
@@ -3404,6 +3405,15 @@ export const en = {
         sendMessage: "Send message",
         queueMessage: "Queue message",
         muteUnmuteVoiceMode: "Mute/unmute voice mode",
+        leaveMessageInput: "Leave message input",
+        returnToMessageInput: "Return to message input",
+        clickWithHints: "Click with keyboard hints",
+        scrollDown: "Scroll down",
+        scrollUp: "Scroll up",
+        scrollHalfPageDown: "Scroll half a page down",
+        scrollHalfPageUp: "Scroll half a page up",
+        scrollToTop: "Scroll to top",
+        scrollToBottom: "Scroll to bottom",
         switchProject: "Switch project",
       },
       helpNotes: {

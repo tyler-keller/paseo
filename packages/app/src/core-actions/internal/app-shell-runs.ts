@@ -1,5 +1,6 @@
 import type { ActionDeclined, ActionHandler } from "@/actions";
 import { COMMAND_CENTER_FILES_SUBLIST_ID } from "@/command-center/sublist";
+import { scrollActiveView, showKeyboardHints, type ScrollStep } from "@/keyboard-navigation";
 import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
 import {
   buildNewWorkspaceRoute,
@@ -28,6 +29,13 @@ export const APP_SHELL_ACTION_IDS = [
   "paseo/workspace.next",
   "paseo/workspace.switcher.next",
   "paseo/workspace.switcher.previous",
+  "paseo/hints.show",
+  "paseo/view.scroll.down",
+  "paseo/view.scroll.up",
+  "paseo/view.scroll.half-page-down",
+  "paseo/view.scroll.half-page-up",
+  "paseo/view.scroll.top",
+  "paseo/view.scroll.bottom",
 ] as const;
 
 export type AppShellActionId = (typeof APP_SHELL_ACTION_IDS)[number];
@@ -91,6 +99,10 @@ export function createAppShellRuns(shell: AppShell): AppShellRuns {
     return shell.cycleWorkspaceSwitcher(delta) ? undefined : DECLINED;
   }
 
+  function scroll(step: ScrollStep): void | ActionDeclined {
+    return scrollActiveView(step) ? undefined : DECLINED;
+  }
+
   return {
     "paseo/project.open": () => shell.openProjectPicker(),
     "paseo/settings.toggle": () => {
@@ -130,6 +142,14 @@ export function createAppShellRuns(shell: AppShell): AppShellRuns {
     "paseo/workspace.next": () => jumpRelative(1),
     "paseo/workspace.switcher.next": () => cycleSwitcher(1),
     "paseo/workspace.switcher.previous": () => cycleSwitcher(-1),
+    // Runs, not handlers, so they also work inside an open dialog.
+    "paseo/hints.show": () => (showKeyboardHints() ? undefined : DECLINED),
+    "paseo/view.scroll.down": () => scroll("down"),
+    "paseo/view.scroll.up": () => scroll("up"),
+    "paseo/view.scroll.half-page-down": () => scroll("half-page-down"),
+    "paseo/view.scroll.half-page-up": () => scroll("half-page-up"),
+    "paseo/view.scroll.top": () => scroll("top"),
+    "paseo/view.scroll.bottom": () => scroll("bottom"),
   };
 }
 

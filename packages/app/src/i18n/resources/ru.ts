@@ -3253,6 +3253,7 @@ export const ru: TranslationResources = {
         workspaces: "Проекты и рабочие пространства",
         tabsPanes: "Вкладки и панели",
         layout: "Макет",
+        navigation: "Навигация",
         agentInput: "Ввод для агента",
       },
       help: {
@@ -3301,6 +3302,15 @@ export const ru: TranslationResources = {
         sendMessage: "Отправить сообщение",
         queueMessage: "Поставить сообщение в очередь",
         muteUnmuteVoiceMode: "Выключить/включить звук в голосовом режиме",
+        leaveMessageInput: "Выйти из поля ввода сообщения",
+        returnToMessageInput: "Вернуться к полю ввода сообщения",
+        clickWithHints: "Нажать с помощью подсказок клавиатуры",
+        scrollDown: "Прокрутить вниз",
+        scrollUp: "Прокрутить вверх",
+        scrollHalfPageDown: "Прокрутить на полстраницы вниз",
+        scrollHalfPageUp: "Прокрутить на полстраницы вверх",
+        scrollToTop: "Прокрутить в начало",
+        scrollToBottom: "Прокрутить в конец",
         switchProject: "Сменить проект",
       },
       helpNotes: {

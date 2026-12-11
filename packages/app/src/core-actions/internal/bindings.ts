@@ -564,11 +564,19 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     combo: "Ctrl+D",
     when: { mac: false, commandCenter: false, terminal: false },
   },
+  // Escape in the message input leaves it; outside, it interrupts. Native has no chat to move
+  // to, so leaving interrupts there, as Escape in the input always did.
+  {
+    id: "message-input-leave-escape",
+    actionId: "paseo/message-input.leave",
+    combo: "Escape",
+    when: { commandCenter: false, focusScope: "message-input" },
+  },
   {
     id: "agent-interrupt",
     actionId: "paseo/agent.interrupt",
     combo: "Escape",
-    when: { commandCenter: false, focusScope: ["message-input", "other"] },
+    when: { commandCenter: false, focusScope: "other" },
     preventDefault: false,
     stopPropagation: false,
   },
@@ -576,7 +584,57 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     id: "message-input-dictation-confirm-enter",
     actionId: "paseo/message-input.dictation-confirm",
     combo: "Enter",
-    when: { commandCenter: false, terminal: false },
+    // Outside text fields Enter is message-input-return-enter, which confirms dictation first.
+    when: { commandCenter: false, focusScope: ["message-input", "editable"] },
+  },
+  // Unmodified keys outside text fields, Vimium style: they never fire while typing.
+  {
+    id: "message-input-return-enter",
+    actionId: "paseo/message-input.return",
+    combo: "Enter",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "hints-show-f",
+    actionId: "paseo/hints.show",
+    combo: "F",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-down-j",
+    actionId: "paseo/view.scroll.down",
+    combo: "J",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-up-k",
+    actionId: "paseo/view.scroll.up",
+    combo: "K",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-half-page-down-d",
+    actionId: "paseo/view.scroll.half-page-down",
+    combo: "D",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-half-page-up-u",
+    actionId: "paseo/view.scroll.half-page-up",
+    combo: "U",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-top-g-g",
+    actionId: "paseo/view.scroll.top",
+    combo: "G G",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "view-scroll-bottom-shift-g",
+    actionId: "paseo/view.scroll.bottom",
+    combo: "Shift+G",
+    when: { commandCenter: false, focusScope: "other" },
   },
   {
     id: "message-input-voice-mute-toggle",

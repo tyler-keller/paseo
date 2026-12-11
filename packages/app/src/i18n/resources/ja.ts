@@ -3224,6 +3224,7 @@ export const ja: TranslationResources = {
         workspaces: "プロジェクト＆ワークスペース",
         tabsPanes: "タブ＆ペイン",
         layout: "レイアウト",
+        navigation: "ナビゲーション",
         agentInput: "エージェント入力",
       },
       help: {
@@ -3272,6 +3273,15 @@ export const ja: TranslationResources = {
         sendMessage: "メッセージを送信",
         queueMessage: "メッセージをキューに追加",
         muteUnmuteVoiceMode: "音声モードのミュートを切り替え",
+        leaveMessageInput: "メッセージ入力から離れる",
+        returnToMessageInput: "メッセージ入力に戻る",
+        clickWithHints: "キーボードヒントでクリック",
+        scrollDown: "下にスクロール",
+        scrollUp: "上にスクロール",
+        scrollHalfPageDown: "半ページ下にスクロール",
+        scrollHalfPageUp: "半ページ上にスクロール",
+        scrollToTop: "先頭へスクロール",
+        scrollToBottom: "末尾へスクロール",
         switchProject: "プロジェクトを切り替え",
       },
       helpNotes: {

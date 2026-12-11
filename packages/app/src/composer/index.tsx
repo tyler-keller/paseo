@@ -208,6 +208,7 @@ import { readClipboardImage } from "./clipboard-image";
 import { normalizeNativePastedImages, type NativePastedFile } from "./native-pasted-image";
 import { PluginResourceAttachmentPill, usePluginAttachmentPicker } from "@/plugins";
 import { resolveClientSlashCommand, type ClientSlashCommand } from "@/client-slash-commands";
+import { focusedElementTakesEnter, leaveMessageInput } from "@/keyboard-navigation";
 import {
   appendWorkspaceFileAttachment,
   getWorkspaceFileAttachmentKey,
@@ -592,6 +593,8 @@ const DECLINED: ActionDeclined = { handled: false };
 const COMPOSER_KEYBOARD_ACTIONS = [
   "paseo/agent.interrupt",
   "paseo/message-input.focus",
+  "paseo/message-input.leave",
+  "paseo/message-input.return",
   "paseo/message-input.dictation-toggle",
   "paseo/message-input.dictation-confirm",
   "paseo/message-input.voice-toggle",
@@ -600,34 +603,56 @@ const COMPOSER_KEYBOARD_ACTIONS = [
 
 interface ComposerKeyboardActionArgs {
   messageInputRef: { current: MessageInputRef | null };
+  autocompleteRef: { current: ComposerAutocompleteHandle | null };
   isAgentRunning: boolean;
   isConnected: boolean;
   handleCancelAgent: () => void;
   focusMessageInputForKeyboardAction: () => void;
 }
 
+function interruptFromKeyboard(args: ComposerKeyboardActionArgs): void | ActionDeclined {
+  if (args.messageInputRef.current?.runKeyboardAction("dictation-cancel")) return;
+  if (!args.isAgentRunning || !args.isConnected) return DECLINED;
+  args.handleCancelAgent();
+}
+
+/** Escape in the input: close autocomplete, else leave for the chat, else interrupt (native). */
+function leaveComposerInput(args: ComposerKeyboardActionArgs): void | ActionDeclined {
+  if (args.autocompleteRef.current?.isOpen()) return DECLINED;
+  if (args.messageInputRef.current?.runKeyboardAction("dictation-cancel")) return;
+  const element = args.messageInputRef.current?.getNativeElement?.() ?? null;
+  if (leaveMessageInput(element)) return;
+  return interruptFromKeyboard(args);
+}
+
+/** Enter outside text fields: confirm dictation, else go back to the input. */
+function returnToComposerInput(args: ComposerKeyboardActionArgs): void | ActionDeclined {
+  if (args.messageInputRef.current?.runKeyboardAction("dictation-confirm") === true) return;
+  if (focusedElementTakesEnter()) return DECLINED;
+  args.focusMessageInputForKeyboardAction();
+}
+
 function runComposerKeyboardAction(
   invocation: ActionInvocation,
   args: ComposerKeyboardActionArgs,
 ): void | ActionDeclined {
-  const {
-    messageInputRef,
-    isAgentRunning,
-    isConnected,
-    handleCancelAgent,
-    focusMessageInputForKeyboardAction,
-  } = args;
+  const { messageInputRef, focusMessageInputForKeyboardAction } = args;
 
   if (invocation.actionId === "paseo/agent.interrupt") {
-    if (messageInputRef.current?.runKeyboardAction("dictation-cancel")) return;
-    if (!isAgentRunning || !isConnected) return DECLINED;
-    handleCancelAgent();
-    return;
+    return interruptFromKeyboard(args);
   }
 
   if (invocation.actionId === "paseo/message-input.focus") {
     focusMessageInputForKeyboardAction();
     return;
+  }
+
+  if (invocation.actionId === "paseo/message-input.leave") {
+    return leaveComposerInput(args);
+  }
+
+  if (invocation.actionId === "paseo/message-input.return") {
+    return returnToComposerInput(args);
   }
 
   const passthroughAction = resolveMessageInputPassthroughAction(invocation.actionId);
@@ -912,6 +937,7 @@ const StableMessageInput = memo(MessageInput);
 
 interface ComposerAutocompleteHandle {
   onKeyPress: (event: ComposerKeyPressEvent) => boolean;
+  isOpen: () => boolean;
 }
 
 function ComposerAutocompleteBinding({
@@ -949,10 +975,15 @@ function ComposerAutocompleteBinding({
   // A recalled message is sent as is; its leading `/command` must not open the picker.
   const isShown = show && !recall.isShowing(userInput);
   const handleKeyPress = autocomplete.onKeyPress;
-  useImperativeHandle(ref, () => ({ onKeyPress: (event) => isShown && handleKeyPress(event) }), [
-    isShown,
-    handleKeyPress,
-  ]);
+  const isOpen = isShown && autocomplete.isVisible;
+  useImperativeHandle(
+    ref,
+    () => ({
+      onKeyPress: (event) => isShown && handleKeyPress(event),
+      isOpen: () => isOpen,
+    }),
+    [isShown, isOpen, handleKeyPress],
+  );
   const selectOption = autocomplete.onSelectOption;
   const onSelect = useCallback(
     (option: AutocompleteOption) => selectOption(option, inputRef.current?.getInputSnapshot()),
@@ -2631,6 +2662,7 @@ function ComposerContentImpl({
     <>
       <ComposerKeyboardRegistration
         messageInputRef={messageInputRef}
+        autocompleteRef={autocompleteRef}
         isAgentRunning={isAgentRunning}
         isConnected={isConnected}
         handleCancelAgent={handleCancelAgent}

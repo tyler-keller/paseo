@@ -164,6 +164,11 @@ interface SplitPaneViewProps extends Omit<
   tabDropPreview: TabDropPreview | null;
 }
 
+const PANE_FOCUS_DATASET = {
+  focused: { paneFocused: "true" },
+  unfocused: { paneFocused: "false" },
+} as const;
+
 const EMPTY_SPLIT_NODES: SplitNode[] = [];
 const EMPTY_SPLIT_SIZES: number[] = [];
 
@@ -863,6 +868,8 @@ const SplitPaneView = memo(function SplitPaneView({
         collapsable={false}
         style={styles.pane}
         testID={`workspace-pane-${pane.id}`}
+        // Keyboard scrolling falls back to the focused pane's biggest scroller.
+        dataSet={PANE_FOCUS_DATASET[isFocused && isWorkspaceFocused ? "focused" : "unfocused"]}
       >
         {compact && hideCompactHeader ? null : (
           <AdaptiveWorkspaceChrome compactHeader={compactHeader}>

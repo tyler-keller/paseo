@@ -3236,6 +3236,7 @@ export const ar: TranslationResources = {
         workspaces: "المشاريع ومساحات العمل",
         tabsPanes: "علامات التبويب والأجزاء",
         layout: "التخطيط",
+        navigation: "التنقل",
         agentInput: "إدخال Agent",
       },
       help: {
@@ -3284,6 +3285,15 @@ export const ar: TranslationResources = {
         sendMessage: "أرسل رسالة",
         queueMessage: "رسالة قائمة الانتظار",
         muteUnmuteVoiceMode: "كتم وضع الصوت /unmute",
+        leaveMessageInput: "مغادرة إدخال الرسالة",
+        returnToMessageInput: "العودة إلى إدخال الرسالة",
+        clickWithHints: "النقر باستخدام تلميحات لوحة المفاتيح",
+        scrollDown: "التمرير لأسفل",
+        scrollUp: "التمرير لأعلى",
+        scrollHalfPageDown: "التمرير نصف صفحة لأسفل",
+        scrollHalfPageUp: "التمرير نصف صفحة لأعلى",
+        scrollToTop: "التمرير إلى الأعلى",
+        scrollToBottom: "التمرير إلى الأسفل",
         switchProject: "تبديل المشروع",
       },
       helpNotes: {

@@ -17,7 +17,12 @@ const DESKTOP: KeyboardShortcutContext = {
   commandCenterOpen: false,
 };
 
-const COMPOSER_ACTIONS = ["paseo/agent.interrupt", "paseo/message-input.focus"];
+// Escape in a focused message input runs message-input.leave; outside it, agent.interrupt.
+const COMPOSER_ACTIONS = [
+  "paseo/agent.interrupt",
+  "paseo/message-input.leave",
+  "paseo/message-input.focus",
+];
 
 interface ComposerProps {
   name: string;
@@ -54,7 +59,7 @@ function Composer(props: ComposerProps) {
  */
 function Settings({ ran, coversWorkspace }: { ran: string[]; coversWorkspace: boolean }) {
   useActionHandler(
-    "paseo/agent.interrupt",
+    ["paseo/agent.interrupt", "paseo/message-input.leave"],
     () => {
       ran.push("settings closed");
     },
@@ -115,7 +120,7 @@ describe("composer keyboard actions", () => {
     press("Escape");
     press("l", { ctrlKey: true });
 
-    expect(ran).toEqual(["main pane paseo/agent.interrupt", "main pane paseo/message-input.focus"]);
+    expect(ran).toEqual(["main pane paseo/message-input.leave", "main pane paseo/message-input.focus"]);
   });
 
   it("follow the focus when it moves to another composer's input", () => {
@@ -135,7 +140,7 @@ describe("composer keyboard actions", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["explorer dock paseo/agent.interrupt"]);
+    expect(ran).toEqual(["explorer dock paseo/message-input.leave"]);
   });
 
   it("stay with the last-focused composer after its input blurs", () => {
@@ -157,7 +162,7 @@ describe("composer keyboard actions", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["main pane paseo/agent.interrupt"]);
+    expect(ran).toEqual(["main pane paseo/message-input.leave"]);
   });
 
   it("go to the innermost composer once the last-focused composer deactivates", () => {
@@ -177,7 +182,7 @@ describe("composer keyboard actions", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["explorer dock paseo/agent.interrupt"]);
+    expect(ran).toEqual(["explorer dock paseo/message-input.leave"]);
   });
 
   it("go to the innermost composer while no composer input has had focus", () => {
@@ -191,7 +196,7 @@ describe("composer keyboard actions", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["new workspace draft paseo/agent.interrupt"]);
+    expect(ran).toEqual(["new workspace draft paseo/message-input.leave"]);
   });
 
   it("ignore an inactive composer's focused input", () => {
@@ -205,7 +210,7 @@ describe("composer keyboard actions", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["main pane paseo/agent.interrupt"]);
+    expect(ran).toEqual(["main pane paseo/message-input.leave"]);
   });
 });
 
@@ -237,6 +242,6 @@ describe("Escape on Settings over a running agent", () => {
 
     press("Escape");
 
-    expect(ran).toEqual(["running agent paseo/agent.interrupt"]);
+    expect(ran).toEqual(["running agent paseo/message-input.leave"]);
   });
 });

@@ -20,6 +20,8 @@ import { getWorkspaceSwitcherReleaseModifier } from "./workspace-keys";
  * Supplies the app shell's `run` for the core actions no screen owns, and
  * takes Escape on desktop Settings.
  */
+const SETTINGS_ESCAPE_ACTIONS = ["paseo/agent.interrupt", "paseo/message-input.leave"] as const;
+
 export function useAppShellActions({
   isMobile,
   toggleAgentList,
@@ -81,9 +83,10 @@ export function useAppShellActions({
   useCoreActionRuns(createAppShellRuns(shell));
 
   // Escape on desktop Settings goes back to the workspace. The composers that
-  // stay mounted under it take no keys, so this is the only handler left.
+  // stay mounted under it take no keys, so this is the only handler left. Escape
+  // is message-input.leave while focus is still in a covered message input.
   const settingsCoversWorkspace = useSettingsCoversWorkspace();
-  useActionHandler("paseo/agent.interrupt", () => returnFromSettings(shell), {
+  useActionHandler(SETTINGS_ESCAPE_ACTIONS, () => returnFromSettings(shell), {
     enabled: settingsCoversWorkspace,
   });
 }

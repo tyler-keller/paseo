@@ -3246,6 +3246,7 @@ export const ptBR: TranslationResources = {
         workspaces: "Projetos e workspaces",
         tabsPanes: "Abas e painéis",
         layout: "Layout",
+        navigation: "Navegação",
         agentInput: "Entrada do agente",
       },
       help: {
@@ -3294,6 +3295,15 @@ export const ptBR: TranslationResources = {
         sendMessage: "Enviar mensagem",
         queueMessage: "Enfileirar mensagem",
         muteUnmuteVoiceMode: "Silenciar/ativar modo de voz",
+        leaveMessageInput: "Sair do campo de mensagem",
+        returnToMessageInput: "Voltar ao campo de mensagem",
+        clickWithHints: "Clicar com dicas de teclado",
+        scrollDown: "Rolar para baixo",
+        scrollUp: "Rolar para cima",
+        scrollHalfPageDown: "Rolar meia página para baixo",
+        scrollHalfPageUp: "Rolar meia página para cima",
+        scrollToTop: "Rolar para o topo",
+        scrollToBottom: "Rolar para o fim",
         switchProject: "Trocar projeto",
       },
       helpNotes: {

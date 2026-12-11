@@ -158,6 +158,25 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
     ],
   },
   {
+    id: "navigation",
+    titleKey: "settings.shortcuts.sections.navigation",
+    rows: [
+      { actionId: "paseo/hints.show", labelKey: "settings.shortcuts.help.clickWithHints" },
+      { actionId: "paseo/view.scroll.down", labelKey: "settings.shortcuts.help.scrollDown" },
+      { actionId: "paseo/view.scroll.up", labelKey: "settings.shortcuts.help.scrollUp" },
+      {
+        actionId: "paseo/view.scroll.half-page-down",
+        labelKey: "settings.shortcuts.help.scrollHalfPageDown",
+      },
+      {
+        actionId: "paseo/view.scroll.half-page-up",
+        labelKey: "settings.shortcuts.help.scrollHalfPageUp",
+      },
+      { actionId: "paseo/view.scroll.top", labelKey: "settings.shortcuts.help.scrollToTop" },
+      { actionId: "paseo/view.scroll.bottom", labelKey: "settings.shortcuts.help.scrollToBottom" },
+    ],
+  },
+  {
     id: "agent-input",
     titleKey: "settings.shortcuts.sections.agentInput",
     rows: [
@@ -184,6 +203,14 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
       {
         actionId: "paseo/message-input.dictation-toggle",
         labelKey: "settings.shortcuts.help.startStopDictation",
+      },
+      {
+        actionId: "paseo/message-input.leave",
+        labelKey: "settings.shortcuts.help.leaveMessageInput",
+      },
+      {
+        actionId: "paseo/message-input.return",
+        labelKey: "settings.shortcuts.help.returnToMessageInput",
       },
       { actionId: "paseo/agent.interrupt", labelKey: "settings.shortcuts.help.interruptAgent" },
       {

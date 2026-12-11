@@ -1,3 +1,4 @@
+import { registerKeyboardScrollTarget } from "@/keyboard-navigation";
 import React, {
   type CSSProperties,
   useCallback,
@@ -1492,6 +1493,12 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
       lastTouchClientYRef.current = null;
     };
 
+    // J/K and the other keyboard scroll actions move this view with scrollBy, which carries no
+    // key event, so they report upward movement here.
+    const unregisterKeyboardScroll = registerKeyboardScrollTarget(scrollContainer, {
+      onUpwardInput: markUpwardViewportInput,
+    });
+
     // Read user movement before the virtualizer's bubbling listener flushes a
     // layout correction. Scroll events reuse the last committed row geometry.
     scrollContainer.addEventListener("scroll", handleDomScroll, { passive: true, capture: true });
@@ -1508,6 +1515,7 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
     scrollContainer.addEventListener("touchcancel", handleTouchEnd, { passive: true });
 
     return () => {
+      unregisterKeyboardScroll();
       scrollContainer.removeEventListener("scroll", handleDomScroll, true);
       scrollContainer.removeEventListener("wheel", handleWheel);
       scrollContainer.removeEventListener("keydown", handleKeyDown);

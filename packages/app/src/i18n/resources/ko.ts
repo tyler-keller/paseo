@@ -3275,6 +3275,7 @@ export const ko: TranslationResources = {
         workspaces: "프로젝트 및 워크스페이스",
         tabsPanes: "탭 및 창",
         layout: "레이아웃",
+        navigation: "탐색",
         agentInput: "에이전트 입력",
       },
       help: {
@@ -3323,6 +3324,15 @@ export const ko: TranslationResources = {
         sendMessage: "메시지 보내기",
         queueMessage: "메시지 대기열에 추가",
         muteUnmuteVoiceMode: "음성 모드 음소거/해제",
+        leaveMessageInput: "메시지 입력란 나가기",
+        returnToMessageInput: "메시지 입력란으로 돌아가기",
+        clickWithHints: "키보드 힌트로 클릭",
+        scrollDown: "아래로 스크롤",
+        scrollUp: "위로 스크롤",
+        scrollHalfPageDown: "반 페이지 아래로 스크롤",
+        scrollHalfPageUp: "반 페이지 위로 스크롤",
+        scrollToTop: "맨 위로 스크롤",
+        scrollToBottom: "맨 아래로 스크롤",
         switchProject: "프로젝트 전환",
       },
       helpNotes: {

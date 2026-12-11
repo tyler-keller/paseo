@@ -179,6 +179,16 @@ module claims them while the terminal's native input (`nativeID`) owns the focus
 so Android DPAD focus search cannot move focus away from the terminal view, while
 leaving active IME composition spans untouched for candidate navigation.
 
+## Keyboard-only navigation
+
+[`keyboard-navigation/`](../packages/app/src/keyboard-navigation/index.ts) holds the web-only pieces that let you drive the desktop app without a mouse. Native has stubs, and its actions decline.
+
+- Escape in the message input runs `message-input.leave`, which moves focus to the agent chat beside it. Outside the input, Escape runs `agent.interrupt`. The two bindings never share a focus scope, so the shipped table stays free of collisions; native has no chat to move to, so its leave handler interrupts instead. Enter outside a text field runs `message-input.return`, which confirms dictation if it is running, declines when the focused element takes Enter itself (a button), and otherwise focuses the input. `message-input.dictation-confirm` binds Enter only inside text fields for the same reason.
+- J, K, D, U, `G G` and Shift+G scroll the scroller around the focused element, else the biggest scroller in the pane marked `data-pane-focused`, else the biggest one on screen. They use `scrollBy`, which carries no key event, so a scroller that tracks upward input (the agent chat's follow-the-bottom logic) registers with `registerKeyboardScrollTarget`.
+- F shows Vimium-style hints. `KeyboardHintsHost` labels every reachable clickable element and claims all keys through a `manageFocus: false` overlay above every layer. A chosen element gets a synthetic pointer, mouse and click sequence, because React Native Web presses start on `pointerdown`.
+
+The hint and scroll actions are app-shell runs, not mounted handlers, so they still work while a dialog covers the app.
+
 ## Keys shared with text editing
 
 A binding on a key the platform already uses for editing, such as Cmd/Ctrl+Z for

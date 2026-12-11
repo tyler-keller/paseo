@@ -3267,6 +3267,7 @@ export const fr: TranslationResources = {
         workspaces: "Projets et espaces de travail",
         tabsPanes: "Onglets et panneaux",
         layout: "Disposition",
+        navigation: "Navigation",
         agentInput: "Zone de saisie",
       },
       help: {
@@ -3315,6 +3316,15 @@ export const fr: TranslationResources = {
         sendMessage: "Envoyer le message",
         queueMessage: "Mettre le message en file d’attente",
         muteUnmuteVoiceMode: "Couper/réactiver le micro en mode vocal",
+        leaveMessageInput: "Quitter la zone de saisie",
+        returnToMessageInput: "Revenir à la zone de saisie",
+        clickWithHints: "Cliquer avec des repères clavier",
+        scrollDown: "Défiler vers le bas",
+        scrollUp: "Défiler vers le haut",
+        scrollHalfPageDown: "Défiler d’une demi-page vers le bas",
+        scrollHalfPageUp: "Défiler d’une demi-page vers le haut",
+        scrollToTop: "Aller en haut",
+        scrollToBottom: "Aller en bas",
         switchProject: "Changer de projet",
       },
       helpNotes: {

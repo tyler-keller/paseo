@@ -78,8 +78,9 @@ describe("overlay and focus precedence in the source pipeline", () => {
     remove();
     pipeline.keyDown(nativeKeyboardInput(escape, "terminal"));
     expect(ranIds()).toEqual([]);
+    // In the message input, Escape is message-input.leave, which interrupts on native.
     pipeline.keyDown(nativeKeyboardInput(escape, "message-input"));
-    expect(ranIds()).toEqual(["paseo/agent.interrupt"]);
+    expect(ranIds()).toEqual(["paseo/message-input.leave"]);
     pipeline.dispose();
   });
 
@@ -411,8 +412,15 @@ describe("hardware source adapter", () => {
         claimed = shortcuts.map(({ code }) => code);
       },
     });
-    // Interrupt agent lets its key through to the composer (`preventDefault: false`).
-    const bindings = effectiveBindings({ "agent-interrupt": "Mod+J Enter K" });
+    // Interrupt agent lets its key through (`preventDefault: false`). It ships bound outside
+    // the message input, so scope it to the composer here.
+    const bindings = [...effectiveBindings({ "agent-interrupt": "Mod+J Enter K" })];
+    const interruptIndex = bindings.findIndex((binding) => binding.id === "agent-interrupt");
+    const interrupt = bindings[interruptIndex]!;
+    bindings[interruptIndex] = {
+      ...interrupt,
+      when: { ...interrupt.when, focusScope: "message-input" },
+    };
     const publish = (step: number) =>
       source.publishPolicy({
         bindings,
