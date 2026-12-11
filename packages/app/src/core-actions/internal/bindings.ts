@@ -613,6 +613,18 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     when: { commandCenter: false, focusScope: "other" },
   },
   {
+    id: "agent-yank-id-y-i-d",
+    actionId: "paseo/agent.yank.id",
+    combo: "Y I D",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "agent-yank-transcript-y-y",
+    actionId: "paseo/agent.yank.transcript",
+    combo: "Y Y",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
     id: "view-scroll-down-j",
     actionId: "paseo/view.scroll.down",
     combo: "J",

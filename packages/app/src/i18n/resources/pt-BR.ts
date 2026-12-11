@@ -3306,11 +3306,18 @@ export const ptBR: TranslationResources = {
         scrollToBottom: "Rolar para o fim",
         forkInNewTab: "Bifurcar em uma nova aba",
         forkInNewWorkspace: "Bifurcar em um novo workspace",
+        yankAgentId: "Copiar ID do agente",
+        yankTranscript: "Copiar mensagens do agente",
         switchProject: "Trocar projeto",
       },
       helpNotes: {
         showKeyboardShortcuts:
           "Disponível quando o foco não está em um campo de texto ou terminal.",
+      },
+      toasts: {
+        transcriptLabel: "Mensagens do agente",
+        partialTranscriptLabel: "Mensagens do agente (falha ao carregar o histórico anterior)",
+        nothingToYank: "Nenhuma mensagem do agente para copiar",
       },
     },
     integrations: {

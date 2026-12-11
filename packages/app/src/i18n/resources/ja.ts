@@ -3284,11 +3284,18 @@ export const ja: TranslationResources = {
         scrollToBottom: "末尾へスクロール",
         forkInNewTab: "新しいタブにフォーク",
         forkInNewWorkspace: "新しいワークスペースにフォーク",
+        yankAgentId: "エージェントIDをコピー",
+        yankTranscript: "エージェントのメッセージをコピー",
         switchProject: "プロジェクトを切り替え",
       },
       helpNotes: {
         showKeyboardShortcuts:
           "テキストフィールドまたはターミナルにフォーカスがない場合に利用できます。",
+      },
+      toasts: {
+        transcriptLabel: "エージェントのメッセージ",
+        partialTranscriptLabel: "エージェントのメッセージ（過去の履歴を読み込めませんでした）",
+        nothingToYank: "コピーするエージェントのメッセージがありません",
       },
     },
     integrations: {

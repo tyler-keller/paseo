@@ -520,6 +520,25 @@ export function selectAgentTimelineState(
   return items.length > 0 ? { status: "painted", items } : { status: "cold" };
 }
 
+/** The loaded assistant messages, oldest first, as plain text separated by blank lines. */
+export function selectAgentAssistantTranscript(
+  session: SessionState | undefined,
+  agentId: string,
+): string {
+  if (!session) return "";
+  const items = [
+    ...(session.agentStreamTail.get(agentId) ?? []),
+    ...(session.agentStreamHead.get(agentId) ?? []),
+  ];
+  const parts: string[] = [];
+  for (const item of items) {
+    if (item.kind !== "assistant_message") continue;
+    const text = item.text.trim();
+    if (text.length > 0) parts.push(text);
+  }
+  return parts.join("\n\n");
+}
+
 /** Text of the loaded user messages, newest first, with back-to-back repeats collapsed. */
 export function selectAgentSentMessages(
   session: SessionState | undefined,

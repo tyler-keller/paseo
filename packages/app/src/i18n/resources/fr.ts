@@ -3327,11 +3327,18 @@ export const fr: TranslationResources = {
         scrollToBottom: "Aller en bas",
         forkInNewTab: "Forker dans un nouvel onglet",
         forkInNewWorkspace: "Forker dans un nouvel espace de travail",
+        yankAgentId: "Copier l’ID de l’agent",
+        yankTranscript: "Copier les messages de l’agent",
         switchProject: "Changer de projet",
       },
       helpNotes: {
         showKeyboardShortcuts:
           "Disponible quand le focus n’est ni dans un champ de texte ni dans un terminal.",
+      },
+      toasts: {
+        transcriptLabel: "Messages de l’agent",
+        partialTranscriptLabel: "Messages de l’agent (l’historique ancien n’a pas pu être chargé)",
+        nothingToYank: "Aucun message de l’agent à copier",
       },
     },
     integrations: {

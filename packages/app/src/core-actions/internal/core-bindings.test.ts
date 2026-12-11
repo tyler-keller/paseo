@@ -870,6 +870,27 @@ describe("keyboard-shortcuts", () => {
     });
   });
 
+  it("routes Y I D and Y Y outside text fields to the yank actions", () => {
+    const keys = createKeys();
+    const context = { focusScope: "other" as const };
+    const press = (key: string) => keys.press({ key, code: `Key${key.toUpperCase()}` }, context);
+
+    expect(press("y").chordPending).toBe(true);
+    expect(press("i").chordPending).toBe(true);
+    expect(press("d").match?.action).toBe("paseo/agent.yank.id");
+
+    expect(press("y").chordPending).toBe(true);
+    expect(press("y").match?.action).toBe("paseo/agent.yank.transcript");
+    keys.dispose();
+  });
+
+  it("leaves Y to typing inside the message input", () => {
+    expectNoShortcutResolution({
+      event: { key: "y", code: "KeyY" },
+      context: { focusScope: "message-input" },
+    });
+  });
+
   it("completes a chord whose second step carries a modifier", () => {
     const keys = createKeys({ "command-center-toggle-ctrl-k-non-mac": "Ctrl+K Ctrl+J" });
     const context = { isMac: false, usesDesktopBindings: true };

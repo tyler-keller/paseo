@@ -3218,10 +3218,17 @@ export const zhCN: TranslationResources = {
         scrollToBottom: "滚动到底部",
         forkInNewTab: "分叉到新标签页",
         forkInNewWorkspace: "分叉到新工作区",
+        yankAgentId: "复制代理 ID",
+        yankTranscript: "复制代理消息",
         switchProject: "切换项目",
       },
       helpNotes: {
         showKeyboardShortcuts: "焦点不在文本输入框或终端内时可用。",
+      },
+      toasts: {
+        transcriptLabel: "代理消息",
+        partialTranscriptLabel: "代理消息（较早的历史记录加载失败）",
+        nothingToYank: "没有可复制的代理消息",
       },
     },
     integrations: {

@@ -3296,10 +3296,17 @@ export const ar: TranslationResources = {
         scrollToBottom: "التمرير إلى الأسفل",
         forkInNewTab: "تفريع في تبويب جديد",
         forkInNewWorkspace: "تفريع في مساحة عمل جديدة",
+        yankAgentId: "نسخ معرّف الوكيل",
+        yankTranscript: "نسخ رسائل الوكيل",
         switchProject: "تبديل المشروع",
       },
       helpNotes: {
         showKeyboardShortcuts: "متاح عندما لا يكون التركيز في حقل نص أو محطة طرفية.",
+      },
+      toasts: {
+        transcriptLabel: "رسائل الوكيل",
+        partialTranscriptLabel: "رسائل الوكيل (تعذّر تحميل السجل الأقدم)",
+        nothingToYank: "لا توجد رسائل من الوكيل لنسخها",
       },
     },
     integrations: {

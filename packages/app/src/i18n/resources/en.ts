@@ -3416,10 +3416,17 @@ export const en = {
         scrollToBottom: "Scroll to bottom",
         forkInNewTab: "Fork in a new tab",
         forkInNewWorkspace: "Fork in a new workspace",
+        yankAgentId: "Copy agent ID",
+        yankTranscript: "Copy agent's messages",
         switchProject: "Switch project",
       },
       helpNotes: {
         showKeyboardShortcuts: "Available when focus is not in a text field or terminal.",
+      },
+      toasts: {
+        transcriptLabel: "Agent messages",
+        partialTranscriptLabel: "Agent messages (older history failed to load)",
+        nothingToYank: "No agent messages to copy",
       },
     },
     integrations: {

@@ -3313,10 +3313,17 @@ export const ru: TranslationResources = {
         scrollToBottom: "Прокрутить в конец",
         forkInNewTab: "Создать форк в новой вкладке",
         forkInNewWorkspace: "Создать форк в новом рабочем пространстве",
+        yankAgentId: "Скопировать ID агента",
+        yankTranscript: "Скопировать сообщения агента",
         switchProject: "Сменить проект",
       },
       helpNotes: {
         showKeyboardShortcuts: "Доступно, когда фокус находится не в текстовом поле или терминале.",
+      },
+      toasts: {
+        transcriptLabel: "Сообщения агента",
+        partialTranscriptLabel: "Сообщения агента (не удалось загрузить старую историю)",
+        nothingToYank: "Нет сообщений агента для копирования",
       },
     },
     integrations: {

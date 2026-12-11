@@ -3325,10 +3325,17 @@ export const es: TranslationResources = {
         scrollToBottom: "Ir al final",
         forkInNewTab: "Bifurcar en una pestaña nueva",
         forkInNewWorkspace: "Bifurcar en un espacio de trabajo nuevo",
+        yankAgentId: "Copiar ID del agente",
+        yankTranscript: "Copiar los mensajes del agente",
         switchProject: "Cambiar proyecto",
       },
       helpNotes: {
         showKeyboardShortcuts: "Disponible cuando el foco no está en un campo de texto o terminal.",
+      },
+      toasts: {
+        transcriptLabel: "Mensajes del agente",
+        partialTranscriptLabel: "Mensajes del agente (no se pudo cargar el historial anterior)",
+        nothingToYank: "No hay mensajes del agente para copiar",
       },
     },
     integrations: {

@@ -218,6 +218,11 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
         actionId: "paseo/agent.fork.workspace",
         labelKey: "settings.shortcuts.help.forkInNewWorkspace",
       },
+      { actionId: "paseo/agent.yank.id", labelKey: "settings.shortcuts.help.yankAgentId" },
+      {
+        actionId: "paseo/agent.yank.transcript",
+        labelKey: "settings.shortcuts.help.yankTranscript",
+      },
       {
         actionId: "paseo/message-input.voice-mute-toggle",
         labelKey: "settings.shortcuts.help.muteUnmuteVoiceMode",

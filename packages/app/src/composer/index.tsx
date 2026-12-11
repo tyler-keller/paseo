@@ -210,6 +210,7 @@ import { PluginResourceAttachmentPill, usePluginAttachmentPicker } from "@/plugi
 import { resolveClientSlashCommand, type ClientSlashCommand } from "@/client-slash-commands";
 import { focusedElementTakesEnter, leaveMessageInput } from "@/keyboard-navigation";
 import { useForkAgent } from "@/hooks/use-fork-agent";
+import { useYankAgent } from "@/hooks/use-yank-agent";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import type { AssistantForkTarget } from "@/components/assistant-fork-menu";
 import {
@@ -600,6 +601,8 @@ const COMPOSER_KEYBOARD_ACTIONS = [
   "paseo/message-input.return",
   "paseo/agent.fork.tab",
   "paseo/agent.fork.workspace",
+  "paseo/agent.yank.id",
+  "paseo/agent.yank.transcript",
   "paseo/message-input.dictation-toggle",
   "paseo/message-input.dictation-confirm",
   "paseo/message-input.voice-toggle",
@@ -614,6 +617,7 @@ interface ComposerKeyboardActionArgs {
   handleCancelAgent: () => void;
   focusMessageInputForKeyboardAction: () => void;
   forkFromKeyboard: (target: AssistantForkTarget) => void | ActionDeclined;
+  yankFromKeyboard: (what: "id" | "transcript") => void;
 }
 
 function interruptFromKeyboard(args: ComposerKeyboardActionArgs): void | ActionDeclined {
@@ -664,6 +668,10 @@ function runComposerKeyboardAction(
   if (invocation.actionId === "paseo/agent.fork.tab") return args.forkFromKeyboard("tab");
   if (invocation.actionId === "paseo/agent.fork.workspace") {
     return args.forkFromKeyboard("workspace");
+  }
+  if (invocation.actionId === "paseo/agent.yank.id") return args.yankFromKeyboard("id");
+  if (invocation.actionId === "paseo/agent.yank.transcript") {
+    return args.yankFromKeyboard("transcript");
   }
 
   const passthroughAction = resolveMessageInputPassthroughAction(invocation.actionId);
@@ -1471,6 +1479,11 @@ function ComposerContentImpl({
       });
       if (forked && carryText) replaceUserInput("");
     })();
+  });
+  const { yankAgentId, yankTranscript } = useYankAgent({ serverId, toast });
+  // Y I D copies this agent's id; Y Y copies everything it wrote, older history included.
+  const yankFromKeyboard = useStableEvent((what: "id" | "transcript"): void => {
+    void (what === "id" ? yankAgentId(agentId) : yankTranscript(agentId));
   });
   const isInputLive = useIsInputLive(messageInputRef);
   const isPanelActive = useRetainedPanelActive();
@@ -2696,6 +2709,7 @@ function ComposerContentImpl({
         handleCancelAgent={handleCancelAgent}
         focusMessageInputForKeyboardAction={focusMessageInputForKeyboardAction}
         forkFromKeyboard={forkFromKeyboard}
+        yankFromKeyboard={yankFromKeyboard}
       />
       <View
         style={

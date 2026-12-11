@@ -3335,10 +3335,17 @@ export const ko: TranslationResources = {
         scrollToBottom: "맨 아래로 스크롤",
         forkInNewTab: "새 탭으로 분기",
         forkInNewWorkspace: "새 워크스페이스로 분기",
+        yankAgentId: "에이전트 ID 복사",
+        yankTranscript: "에이전트 메시지 복사",
         switchProject: "프로젝트 전환",
       },
       helpNotes: {
         showKeyboardShortcuts: "포커스가 텍스트 필드나 터미널에 있지 않을 때 사용할 수 있습니다.",
+      },
+      toasts: {
+        transcriptLabel: "에이전트 메시지",
+        partialTranscriptLabel: "에이전트 메시지(이전 기록을 불러오지 못함)",
+        nothingToYank: "복사할 에이전트 메시지가 없습니다",
       },
     },
     integrations: {
