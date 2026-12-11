@@ -625,6 +625,12 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     when: { commandCenter: false, focusScope: "other" },
   },
   {
+    id: "workspace-rename-r-w",
+    actionId: "paseo/workspace.rename",
+    combo: "R W",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
     id: "view-scroll-down-j",
     actionId: "paseo/view.scroll.down",
     combo: "J",

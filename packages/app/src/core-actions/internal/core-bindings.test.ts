@@ -884,6 +884,16 @@ describe("keyboard-shortcuts", () => {
     keys.dispose();
   });
 
+  it("routes R W outside text fields to rename the workspace", () => {
+    const keys = createKeys();
+    const context = { focusScope: "other" as const };
+    expect(keys.press({ key: "r", code: "KeyR" }, context).chordPending).toBe(true);
+    expect(keys.press({ key: "w", code: "KeyW" }, context).match?.action).toBe(
+      "paseo/workspace.rename",
+    );
+    keys.dispose();
+  });
+
   it("leaves Y to typing inside the message input", () => {
     expectNoShortcutResolution({
       event: { key: "y", code: "KeyY" },
