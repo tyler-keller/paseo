@@ -3408,6 +3408,8 @@ export const en = {
         leaveMessageInput: "Leave message input",
         returnToMessageInput: "Return to message input",
         clickWithHints: "Click with keyboard hints",
+        selectText: "Select text (caret mode)",
+        selectLines: "Select whole lines",
         scrollDown: "Scroll down",
         scrollUp: "Scroll up",
         scrollHalfPageDown: "Scroll half a page down",
@@ -3422,6 +3424,13 @@ export const en = {
       },
       helpNotes: {
         showKeyboardShortcuts: "Available when focus is not in a text field or terminal.",
+      },
+      caret: {
+        caret: "Caret",
+        visual: "Visual",
+        visualLine: "Visual line",
+        caretHint: "hjkl move · v select · esc exit",
+        visualHint: "hjkl extend · o swap ends · y copy · esc exit",
       },
       toasts: {
         transcriptLabel: "Agent messages",

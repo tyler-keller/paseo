@@ -625,6 +625,18 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     when: { commandCenter: false, focusScope: "other" },
   },
   {
+    id: "caret-visual-v",
+    actionId: "paseo/caret.visual",
+    combo: "V",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
+    id: "caret-visual-line-shift-v",
+    actionId: "paseo/caret.visual-line",
+    combo: "Shift+V",
+    when: { commandCenter: false, focusScope: "other" },
+  },
+  {
     id: "workspace-rename-r-w",
     actionId: "paseo/workspace.rename",
     combo: "R W",

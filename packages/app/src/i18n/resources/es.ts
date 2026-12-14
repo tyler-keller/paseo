@@ -3317,6 +3317,8 @@ export const es: TranslationResources = {
         leaveMessageInput: "Salir del campo de mensaje",
         returnToMessageInput: "Volver al campo de mensaje",
         clickWithHints: "Hacer clic con atajos de teclado",
+        selectText: "Seleccionar texto (modo cursor)",
+        selectLines: "Seleccionar líneas completas",
         scrollDown: "Desplazar hacia abajo",
         scrollUp: "Desplazar hacia arriba",
         scrollHalfPageDown: "Desplazar media página hacia abajo",
@@ -3331,6 +3333,13 @@ export const es: TranslationResources = {
       },
       helpNotes: {
         showKeyboardShortcuts: "Disponible cuando el foco no está en un campo de texto o terminal.",
+      },
+      caret: {
+        caret: "Cursor",
+        visual: "Visual",
+        visualLine: "Visual línea",
+        caretHint: "hjkl mover · v seleccionar · esc salir",
+        visualHint: "hjkl ampliar · o cambiar extremo · y copiar · esc salir",
       },
       toasts: {
         transcriptLabel: "Mensajes del agente",

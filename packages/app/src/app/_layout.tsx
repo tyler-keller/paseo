@@ -57,7 +57,7 @@ import { WorktreeSetupCalloutSource } from "@/components/worktree-setup-callout-
 import { DownloadToast } from "@/components/download-toast";
 import { QuittingOverlay } from "@/components/quitting-overlay";
 import { KeyboardShortcutsDialog } from "@/components/keyboard-shortcuts-dialog";
-import { KeyboardHintsHost } from "@/keyboard-navigation";
+import { KeyboardCaretHost, KeyboardHintsHost } from "@/keyboard-navigation";
 import { ChangelogHost } from "@/changelog";
 import { OnboardingHost, useIsSetupDecisionPending } from "@/onboarding";
 import { AppDiagnosticHost } from "@/components/app-diagnostic-host";
@@ -577,6 +577,7 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
         <WorkspaceSetupDialog />
         <KeyboardShortcutsDialog />
         <KeyboardHintsHost />
+        <KeyboardCaretHost />
         <AppDiagnosticHost />
         <ChangelogHost />
         <QuittingOverlay />

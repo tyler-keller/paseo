@@ -3305,6 +3305,8 @@ export const ru: TranslationResources = {
         leaveMessageInput: "Выйти из поля ввода сообщения",
         returnToMessageInput: "Вернуться к полю ввода сообщения",
         clickWithHints: "Нажать с помощью подсказок клавиатуры",
+        selectText: "Выделить текст (режим курсора)",
+        selectLines: "Выделить строки целиком",
         scrollDown: "Прокрутить вниз",
         scrollUp: "Прокрутить вверх",
         scrollHalfPageDown: "Прокрутить на полстраницы вниз",
@@ -3319,6 +3321,13 @@ export const ru: TranslationResources = {
       },
       helpNotes: {
         showKeyboardShortcuts: "Доступно, когда фокус находится не в текстовом поле или терминале.",
+      },
+      caret: {
+        caret: "Курсор",
+        visual: "Выделение",
+        visualLine: "Выделение строк",
+        caretHint: "hjkl двигать · v выделить · esc выйти",
+        visualHint: "hjkl расширить · o сменить край · y копировать · esc выйти",
       },
       toasts: {
         transcriptLabel: "Сообщения агента",

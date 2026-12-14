@@ -3276,6 +3276,8 @@ export const ja: TranslationResources = {
         leaveMessageInput: "メッセージ入力から離れる",
         returnToMessageInput: "メッセージ入力に戻る",
         clickWithHints: "キーボードヒントでクリック",
+        selectText: "テキストを選択（キャレットモード）",
+        selectLines: "行全体を選択",
         scrollDown: "下にスクロール",
         scrollUp: "上にスクロール",
         scrollHalfPageDown: "半ページ下にスクロール",
@@ -3291,6 +3293,13 @@ export const ja: TranslationResources = {
       helpNotes: {
         showKeyboardShortcuts:
           "テキストフィールドまたはターミナルにフォーカスがない場合に利用できます。",
+      },
+      caret: {
+        caret: "キャレット",
+        visual: "ビジュアル",
+        visualLine: "ビジュアル行",
+        caretHint: "hjkl 移動 · v 選択 · esc 終了",
+        visualHint: "hjkl 拡張 · o 端を入替 · y コピー · esc 終了",
       },
       toasts: {
         transcriptLabel: "エージェントのメッセージ",

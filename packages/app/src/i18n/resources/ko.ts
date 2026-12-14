@@ -3327,6 +3327,8 @@ export const ko: TranslationResources = {
         leaveMessageInput: "메시지 입력란 나가기",
         returnToMessageInput: "메시지 입력란으로 돌아가기",
         clickWithHints: "키보드 힌트로 클릭",
+        selectText: "텍스트 선택(캐럿 모드)",
+        selectLines: "줄 전체 선택",
         scrollDown: "아래로 스크롤",
         scrollUp: "위로 스크롤",
         scrollHalfPageDown: "반 페이지 아래로 스크롤",
@@ -3341,6 +3343,13 @@ export const ko: TranslationResources = {
       },
       helpNotes: {
         showKeyboardShortcuts: "포커스가 텍스트 필드나 터미널에 있지 않을 때 사용할 수 있습니다.",
+      },
+      caret: {
+        caret: "캐럿",
+        visual: "비주얼",
+        visualLine: "비주얼 줄",
+        caretHint: "hjkl 이동 · v 선택 · esc 종료",
+        visualHint: "hjkl 확장 · o 끝 바꾸기 · y 복사 · esc 종료",
       },
       toasts: {
         transcriptLabel: "에이전트 메시지",

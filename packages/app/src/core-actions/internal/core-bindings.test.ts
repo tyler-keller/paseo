@@ -894,6 +894,23 @@ describe("keyboard-shortcuts", () => {
     keys.dispose();
   });
 
+  it("routes V and Shift+V outside text fields to caret mode", () => {
+    expectShortcutResolution({
+      event: { key: "v", code: "KeyV" },
+      context: { focusScope: "other" },
+      action: "paseo/caret.visual",
+    });
+    expectShortcutResolution({
+      event: { key: "V", code: "KeyV", shiftKey: true },
+      context: { focusScope: "other" },
+      action: "paseo/caret.visual-line",
+    });
+    expectNoShortcutResolution({
+      event: { key: "v", code: "KeyV" },
+      context: { focusScope: "message-input" },
+    });
+  });
+
   it("leaves Y to typing inside the message input", () => {
     expectNoShortcutResolution({
       event: { key: "y", code: "KeyY" },

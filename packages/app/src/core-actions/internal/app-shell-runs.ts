@@ -1,6 +1,11 @@
 import type { ActionDeclined, ActionHandler } from "@/actions";
 import { COMMAND_CENTER_FILES_SUBLIST_ID } from "@/command-center/sublist";
-import { scrollActiveView, showKeyboardHints, type ScrollStep } from "@/keyboard-navigation";
+import {
+  scrollActiveView,
+  showKeyboardHints,
+  startCaretMode,
+  type ScrollStep,
+} from "@/keyboard-navigation";
 import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
 import {
   buildNewWorkspaceRoute,
@@ -30,6 +35,8 @@ export const APP_SHELL_ACTION_IDS = [
   "paseo/workspace.switcher.next",
   "paseo/workspace.switcher.previous",
   "paseo/hints.show",
+  "paseo/caret.visual",
+  "paseo/caret.visual-line",
   "paseo/view.scroll.down",
   "paseo/view.scroll.up",
   "paseo/view.scroll.half-page-down",
@@ -144,6 +151,8 @@ export function createAppShellRuns(shell: AppShell): AppShellRuns {
     "paseo/workspace.switcher.previous": () => cycleSwitcher(-1),
     // Runs, not handlers, so they also work inside an open dialog.
     "paseo/hints.show": () => (showKeyboardHints() ? undefined : DECLINED),
+    "paseo/caret.visual": () => (startCaretMode("visual") ? undefined : DECLINED),
+    "paseo/caret.visual-line": () => (startCaretMode("visual-line") ? undefined : DECLINED),
     "paseo/view.scroll.down": () => scroll("down"),
     "paseo/view.scroll.up": () => scroll("up"),
     "paseo/view.scroll.half-page-down": () => scroll("half-page-down"),

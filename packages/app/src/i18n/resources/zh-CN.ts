@@ -3210,6 +3210,8 @@ export const zhCN: TranslationResources = {
         leaveMessageInput: "离开消息输入框",
         returnToMessageInput: "返回消息输入框",
         clickWithHints: "使用键盘提示点击",
+        selectText: "选择文本（光标模式）",
+        selectLines: "选择整行",
         scrollDown: "向下滚动",
         scrollUp: "向上滚动",
         scrollHalfPageDown: "向下滚动半页",
@@ -3224,6 +3226,13 @@ export const zhCN: TranslationResources = {
       },
       helpNotes: {
         showKeyboardShortcuts: "焦点不在文本输入框或终端内时可用。",
+      },
+      caret: {
+        caret: "光标",
+        visual: "可视",
+        visualLine: "可视行",
+        caretHint: "hjkl 移动 · v 选择 · esc 退出",
+        visualHint: "hjkl 扩展 · o 交换端点 · y 复制 · esc 退出",
       },
       toasts: {
         transcriptLabel: "代理消息",

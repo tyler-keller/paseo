@@ -163,6 +163,8 @@ const SHORTCUT_SECTIONS: readonly ShortcutSectionDefinition[] = [
     titleKey: "settings.shortcuts.sections.navigation",
     rows: [
       { actionId: "paseo/hints.show", labelKey: "settings.shortcuts.help.clickWithHints" },
+      { actionId: "paseo/caret.visual", labelKey: "settings.shortcuts.help.selectText" },
+      { actionId: "paseo/caret.visual-line", labelKey: "settings.shortcuts.help.selectLines" },
       { actionId: "paseo/view.scroll.down", labelKey: "settings.shortcuts.help.scrollDown" },
       { actionId: "paseo/view.scroll.up", labelKey: "settings.shortcuts.help.scrollUp" },
       {

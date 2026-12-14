@@ -3319,6 +3319,8 @@ export const fr: TranslationResources = {
         leaveMessageInput: "Quitter la zone de saisie",
         returnToMessageInput: "Revenir à la zone de saisie",
         clickWithHints: "Cliquer avec des repères clavier",
+        selectText: "Sélectionner du texte (mode curseur)",
+        selectLines: "Sélectionner des lignes entières",
         scrollDown: "Défiler vers le bas",
         scrollUp: "Défiler vers le haut",
         scrollHalfPageDown: "Défiler d’une demi-page vers le bas",
@@ -3334,6 +3336,13 @@ export const fr: TranslationResources = {
       helpNotes: {
         showKeyboardShortcuts:
           "Disponible quand le focus n’est ni dans un champ de texte ni dans un terminal.",
+      },
+      caret: {
+        caret: "Curseur",
+        visual: "Visuel",
+        visualLine: "Visuel ligne",
+        caretHint: "hjkl déplacer · v sélectionner · esc quitter",
+        visualHint: "hjkl étendre · o changer d’extrémité · y copier · esc quitter",
       },
       toasts: {
         transcriptLabel: "Messages de l’agent",

@@ -3288,6 +3288,8 @@ export const ar: TranslationResources = {
         leaveMessageInput: "مغادرة إدخال الرسالة",
         returnToMessageInput: "العودة إلى إدخال الرسالة",
         clickWithHints: "النقر باستخدام تلميحات لوحة المفاتيح",
+        selectText: "تحديد النص (وضع المؤشر)",
+        selectLines: "تحديد أسطر كاملة",
         scrollDown: "التمرير لأسفل",
         scrollUp: "التمرير لأعلى",
         scrollHalfPageDown: "التمرير نصف صفحة لأسفل",
@@ -3302,6 +3304,13 @@ export const ar: TranslationResources = {
       },
       helpNotes: {
         showKeyboardShortcuts: "متاح عندما لا يكون التركيز في حقل نص أو محطة طرفية.",
+      },
+      caret: {
+        caret: "المؤشر",
+        visual: "مرئي",
+        visualLine: "سطر مرئي",
+        caretHint: "hjkl تحريك · v تحديد · esc خروج",
+        visualHint: "hjkl توسيع · o تبديل الطرف · y نسخ · esc خروج",
       },
       toasts: {
         transcriptLabel: "رسائل الوكيل",

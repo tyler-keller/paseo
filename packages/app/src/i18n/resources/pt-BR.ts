@@ -3298,6 +3298,8 @@ export const ptBR: TranslationResources = {
         leaveMessageInput: "Sair do campo de mensagem",
         returnToMessageInput: "Voltar ao campo de mensagem",
         clickWithHints: "Clicar com dicas de teclado",
+        selectText: "Selecionar texto (modo cursor)",
+        selectLines: "Selecionar linhas inteiras",
         scrollDown: "Rolar para baixo",
         scrollUp: "Rolar para cima",
         scrollHalfPageDown: "Rolar meia página para baixo",
@@ -3313,6 +3315,13 @@ export const ptBR: TranslationResources = {
       helpNotes: {
         showKeyboardShortcuts:
           "Disponível quando o foco não está em um campo de texto ou terminal.",
+      },
+      caret: {
+        caret: "Cursor",
+        visual: "Visual",
+        visualLine: "Visual linha",
+        caretHint: "hjkl mover · v selecionar · esc sair",
+        visualHint: "hjkl estender · o trocar ponta · y copiar · esc sair",
       },
       toasts: {
         transcriptLabel: "Mensagens do agente",

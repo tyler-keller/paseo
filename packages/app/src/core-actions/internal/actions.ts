@@ -19,6 +19,8 @@ export const CORE_ACTIONS: readonly CoreActionDefinition[] = [
   { id: "paseo/command-center.files", title: "Search files" },
   { id: "paseo/shortcuts-dialog.toggle", title: "Show keyboard shortcuts" },
   { id: "paseo/hints.show", title: "Click with keyboard hints" },
+  { id: "paseo/caret.visual", title: "Select text with the keyboard" },
+  { id: "paseo/caret.visual-line", title: "Select lines with the keyboard" },
   { id: "paseo/view.scroll.down", title: "Scroll down" },
   { id: "paseo/view.scroll.up", title: "Scroll up" },
   { id: "paseo/view.scroll.half-page-down", title: "Scroll half a page down" },
