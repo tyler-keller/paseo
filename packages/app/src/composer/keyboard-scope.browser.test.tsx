@@ -120,7 +120,10 @@ describe("composer keyboard actions", () => {
     press("Escape");
     press("l", { ctrlKey: true });
 
-    expect(ran).toEqual(["main pane paseo/message-input.leave", "main pane paseo/message-input.focus"]);
+    expect(ran).toEqual([
+      "main pane paseo/message-input.leave",
+      "main pane paseo/message-input.focus",
+    ]);
   });
 
   it("follow the focus when it moves to another composer's input", () => {
