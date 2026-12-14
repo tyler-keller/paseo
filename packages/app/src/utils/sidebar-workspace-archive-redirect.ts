@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
 import { useSessionStore } from "@/stores/session-store";
 import {
   redirectIfArchivingActiveWorkspace as redirectIfArchivingActiveWorkspacePure,
@@ -12,5 +13,6 @@ export function redirectIfArchivingActiveWorkspace(
     navigateToRoute: (route) => router.replace(route),
     readWorkspaces: (serverId) =>
       useSessionStore.getState().sessions[serverId]?.workspaces.values() ?? [],
+    readSidebarTargets: () => useKeyboardShortcutsStore.getState().sidebarShortcutWorkspaceTargets,
   });
 }

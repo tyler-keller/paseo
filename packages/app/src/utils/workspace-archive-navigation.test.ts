@@ -2,7 +2,9 @@ import type { Href } from "expo-router";
 import { describe, expect, it } from "vitest";
 import { buildWorkspaceArchiveRedirectRoute } from "@/utils/workspace-archive-navigation";
 import type { WorkspaceDescriptor } from "@/stores/session-store";
+import type { SidebarShortcutWorkspaceTarget } from "@/utils/sidebar-shortcuts";
 import {
+  findWorkspaceAfterArchive,
   redirectIfArchivingActiveWorkspace,
   type RedirectIfArchivingActiveWorkspaceDeps,
 } from "@/utils/workspace-archive-redirect";
@@ -84,7 +86,10 @@ describe("buildWorkspaceArchiveRedirectRoute", () => {
   });
 });
 
-function createFakeRouter(workspaces: WorkspaceDescriptor[]): {
+function createFakeRouter(
+  workspaces: WorkspaceDescriptor[],
+  sidebarTargets?: SidebarShortcutWorkspaceTarget[],
+): {
   deps: RedirectIfArchivingActiveWorkspaceDeps;
   routes: Href[];
 } {
@@ -96,6 +101,7 @@ function createFakeRouter(workspaces: WorkspaceDescriptor[]): {
         routes.push(route);
       },
       readWorkspaces: () => workspaces,
+      ...(sidebarTargets ? { readSidebarTargets: () => sidebarTargets } : {}),
     },
   };
 }
@@ -137,6 +143,107 @@ describe("redirectIfArchivingActiveWorkspace", () => {
         deps,
       ),
     ).toBe(true);
+
+    expect(routes).toEqual(["/new?serverId=server-1&dir=%2Frepo&name=Project&projectId=project-1"]);
+  });
+});
+
+function rows(...ids: string[]): SidebarShortcutWorkspaceTarget[] {
+  return ids.map((workspaceId) => ({ serverId: "server-1", workspaceId }));
+}
+
+describe("findWorkspaceAfterArchive", () => {
+  const workspaces = ["a", "b", "c"].map((id) => workspace({ id }));
+
+  it("picks the row below the archived one", () => {
+    expect(
+      findWorkspaceAfterArchive({
+        serverId: "server-1",
+        workspaceId: "b",
+        targets: rows("a", "b", "c"),
+        workspaces,
+      }),
+    ).toEqual({ serverId: "server-1", workspaceId: "c" });
+  });
+
+  it("picks the row above when the archived one was last", () => {
+    expect(
+      findWorkspaceAfterArchive({
+        serverId: "server-1",
+        workspaceId: "c",
+        targets: rows("a", "b", "c"),
+        workspaces,
+      }),
+    ).toEqual({ serverId: "server-1", workspaceId: "b" });
+  });
+
+  it("skips rows that are archiving or archived in the same batch", () => {
+    expect(
+      findWorkspaceAfterArchive({
+        serverId: "server-1",
+        workspaceId: "a",
+        targets: rows("a", "b", "c", "d"),
+        workspaces: [
+          workspace({ id: "a" }),
+          workspace({ id: "b", archivingAt: "2026-12-14T00:00:00.000Z" }),
+          workspace({ id: "c" }),
+          workspace({ id: "d" }),
+        ],
+        alsoArchivingWorkspaceIds: new Set(["a", "c"]),
+      }),
+    ).toEqual({ serverId: "server-1", workspaceId: "d" });
+  });
+
+  it("returns null when the archived workspace is not a visible row or is the only one", () => {
+    expect(
+      findWorkspaceAfterArchive({
+        serverId: "server-1",
+        workspaceId: "b",
+        targets: rows("a", "c"),
+        workspaces,
+      }),
+    ).toBeNull();
+    expect(
+      findWorkspaceAfterArchive({
+        serverId: "server-1",
+        workspaceId: "a",
+        targets: rows("a"),
+        workspaces,
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("redirectIfArchivingActiveWorkspace with sidebar rows", () => {
+  it("lands on the workspace below the archived one", () => {
+    const { deps, routes } = createFakeRouter(
+      ["a", "b", "c"].map((id) => workspace({ id })),
+      rows("a", "b", "c"),
+    );
+
+    redirectIfArchivingActiveWorkspace(
+      {
+        serverId: "server-1",
+        workspaceId: "b",
+        activeWorkspaceSelection: { serverId: "server-1", workspaceId: "b" },
+      },
+      deps,
+    );
+
+    expect(routes).toEqual(["/h/server-1/workspace/c"]);
+  });
+
+  it("falls back to the new workspace screen when nothing else is listed", () => {
+    const { deps, routes } = createFakeRouter([workspace({ id: "feature" })], rows("feature"));
+
+    redirectIfArchivingActiveWorkspace(
+      {
+        serverId: "server-1",
+        workspaceId: "feature",
+        activeWorkspaceSelection: { serverId: "server-1", workspaceId: "feature" },
+      },
+      deps,
+    );
 
     expect(routes).toEqual(["/new?serverId=server-1&dir=%2Frepo&name=Project&projectId=project-1"]);
   });
