@@ -3277,6 +3277,8 @@ export const ru: TranslationResources = {
         focusPaneRight: "Перейти на панель справа",
         focusPaneUp: "Перейти на панель выше",
         focusPaneDown: "Перейти на панель ниже",
+        reorderTabLeft: "Сдвинуть вкладку влево",
+        reorderTabRight: "Сдвинуть вкладку вправо",
         moveTabLeft: "Переместить вкладку влево",
         moveTabRight: "Переместить вкладку вправо",
         moveTabUp: "Переместить вкладку вверх",

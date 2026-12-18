@@ -3380,6 +3380,8 @@ export const en = {
         focusPaneRight: "Focus pane right",
         focusPaneUp: "Focus pane up",
         focusPaneDown: "Focus pane down",
+        reorderTabLeft: "Reorder tab left",
+        reorderTabRight: "Reorder tab right",
         moveTabLeft: "Move tab left",
         moveTabRight: "Move tab right",
         moveTabUp: "Move tab up",

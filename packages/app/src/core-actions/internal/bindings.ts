@@ -320,6 +320,21 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     combo: "Alt+Shift+]",
     when: { mac: true, desktop: false, commandCenter: false },
   },
+  // --- Tab reorder within the focused pane ---
+  // Alt bindings match by event.code, so these fire on macOS even though Option+Shift+I/O type
+  // ˆ and Ø. They stay active in text fields, like the pane move-tab bindings below.
+  {
+    id: "workspace-tab-reorder-left-alt-shift-i",
+    actionId: "paseo/workspace.tab.reorder.left",
+    combo: "Alt+Shift+I",
+    when: { commandCenter: false },
+  },
+  {
+    id: "workspace-tab-reorder-right-alt-shift-o",
+    actionId: "paseo/workspace.tab.reorder.right",
+    combo: "Alt+Shift+O",
+    when: { commandCenter: false },
+  },
   // --- Pane management (mac only) ---
   {
     id: "workspace-pane-split-right-cmd-backslash",

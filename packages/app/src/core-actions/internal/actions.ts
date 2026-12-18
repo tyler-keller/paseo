@@ -84,6 +84,8 @@ export const CORE_ACTIONS: readonly CoreActionDefinition[] = [
   { id: "paseo/workspace.tab.close-left", title: "Close tabs to the left", context: "workspace" },
   { id: "paseo/workspace.tab.close-right", title: "Close tabs to the right", context: "workspace" },
   { id: "paseo/workspace.tab.close-others", title: "Close other tabs", context: "workspace" },
+  { id: "paseo/workspace.tab.reorder.left", title: "Reorder tab left", context: "workspace" },
+  { id: "paseo/workspace.tab.reorder.right", title: "Reorder tab right", context: "workspace" },
 
   // Panes
   { id: "paseo/workspace.pane.split.right", title: "Split pane right", context: "workspace" },

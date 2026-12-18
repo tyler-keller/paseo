@@ -3270,6 +3270,8 @@ export const ptBR: TranslationResources = {
         focusPaneRight: "Focar painel à direita",
         focusPaneUp: "Focar painel acima",
         focusPaneDown: "Focar painel abaixo",
+        reorderTabLeft: "Reordenar aba para a esquerda",
+        reorderTabRight: "Reordenar aba para a direita",
         moveTabLeft: "Mover aba para a esquerda",
         moveTabRight: "Mover aba para a direita",
         moveTabUp: "Mover aba para cima",

@@ -3248,6 +3248,8 @@ export const ja: TranslationResources = {
         focusPaneRight: "右のペインにフォーカス",
         focusPaneUp: "上のペインにフォーカス",
         focusPaneDown: "下のペインにフォーカス",
+        reorderTabLeft: "タブの順序を左へ",
+        reorderTabRight: "タブの順序を右へ",
         moveTabLeft: "タブを左に移動",
         moveTabRight: "タブを右に移動",
         moveTabUp: "タブを上に移動",

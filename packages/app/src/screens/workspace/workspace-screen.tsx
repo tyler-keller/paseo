@@ -17,6 +17,7 @@ import { revealWorkspaceTab } from "@/workspace-tabs/navigation";
 import { ExplorerSidebarDock } from "@/screens/workspace/explorer-sidebar";
 import { ForgeShorthandProvider } from "@/git/forge-shorthand";
 import { ExplorerFrame } from "./explorer-sidebar/frame";
+import { moveTabIdWithWrap } from "./workspace-tab-reorder";
 import { WorkspaceTabDragScope } from "@/components/workspace-tab-drag-scope";
 import {
   WorkspaceComposerEditingSessionsProvider,
@@ -2353,6 +2354,23 @@ function WorkspaceScreenContent({
     ],
   );
 
+  const handleWorkspaceTabReorderAction = useCallback(
+    (invocation: ActionInvocation): void => {
+      const paneId = focusedPaneTabState.pane?.id;
+      if (!persistenceKey || !paneId || !activeTabId) return;
+      const direction = invocation.actionId.endsWith(".left") ? "left" : "right";
+      const nextTabIds = moveTabIdWithWrap(
+        tabs.map((tab) => tab.tabId),
+        activeTabId,
+        direction,
+      );
+      if (nextTabIds) {
+        reorderWorkspaceTabsInPane(persistenceKey, paneId, nextTabIds);
+      }
+    },
+    [activeTabId, focusedPaneTabState.pane?.id, persistenceKey, reorderWorkspaceTabsInPane, tabs],
+  );
+
   const handleWorkspaceDirectTargetAction = useCallback(
     (invocation: ActionInvocation): void | ActionDeclined => {
       const paneId = focusedPaneTabState.pane?.id;
@@ -2519,6 +2537,11 @@ function WorkspaceScreenContent({
       "paseo/workspace.tab.menu.open",
     ],
     handleWorkspaceTabAction,
+    workspaceHandlerOptions,
+  );
+  useActionHandler(
+    ["paseo/workspace.tab.reorder.left", "paseo/workspace.tab.reorder.right"],
+    handleWorkspaceTabReorderAction,
     workspaceHandlerOptions,
   );
   useActionHandler(
