@@ -3259,6 +3259,8 @@ export const ar: TranslationResources = {
         focusPaneRight: "جزء التركيز إلى اليمين",
         focusPaneUp: "جزء التركيز لأعلى",
         focusPaneDown: "جزء التركيز لأسفل",
+        reorderTabLeft: "نقل علامة التبويب يسارًا داخل الجزء",
+        reorderTabRight: "نقل علامة التبويب يمينًا داخل الجزء",
         moveTabLeft: "نقل علامة التبويب إلى اليسار",
         moveTabRight: "نقل علامة التبويب إلى اليمين",
         moveTabUp: "حرك علامة التبويب لأعلى",

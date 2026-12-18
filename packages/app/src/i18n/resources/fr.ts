@@ -3290,6 +3290,8 @@ export const fr: TranslationResources = {
         focusPaneRight: "Activer le panneau de droite",
         focusPaneUp: "Activer le panneau du haut",
         focusPaneDown: "Activer le panneau du bas",
+        reorderTabLeft: "Réordonner l’onglet vers la gauche",
+        reorderTabRight: "Réordonner l’onglet vers la droite",
         moveTabLeft: "Déplacer l’onglet vers la gauche",
         moveTabRight: "Déplacer l’onglet vers la droite",
         moveTabUp: "Déplacer l’onglet vers le haut",

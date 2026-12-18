@@ -3181,6 +3181,8 @@ export const zhCN: TranslationResources = {
         focusPaneRight: "聚焦右侧窗格",
         focusPaneUp: "聚焦上方窗格",
         focusPaneDown: "聚焦下方窗格",
+        reorderTabLeft: "标签顺序左移",
+        reorderTabRight: "标签顺序右移",
         moveTabLeft: "向左移动标签",
         moveTabRight: "向右移动标签",
         moveTabUp: "向上移动标签",

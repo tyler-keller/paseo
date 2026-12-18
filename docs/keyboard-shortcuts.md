@@ -185,3 +185,8 @@ A binding on a key the platform already uses for editing, such as Cmd/Ctrl+Z for
 workspace archive undo, declares `when: { editable: false }`, and its handler is
 `enabled` only while it has work. A disabled or declining handler leaves the key
 unhandled, so the pipeline skips `preventDefault` and the platform's own undo runs.
+
+Alt bindings match `event.code`, so on macOS they fire although Option types a
+character (Option+Shift+I types ˆ). Alt+Shift+I and Alt+Shift+O, which reorder the
+active tab within its pane, omit `editable: false` so they work from the message
+input; those two characters can't be typed in Paseo while the bindings are on.

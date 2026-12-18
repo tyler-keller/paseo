@@ -3288,6 +3288,8 @@ export const es: TranslationResources = {
         focusPaneRight: "Panel de enfoque a la derecha",
         focusPaneUp: "Panel de enfoque arriba",
         focusPaneDown: "Panel de enfoque hacia abajo",
+        reorderTabLeft: "Reordenar pestaña a la izquierda",
+        reorderTabRight: "Reordenar pestaña a la derecha",
         moveTabLeft: "Mover pestaña hacia la izquierda",
         moveTabRight: "Mover pestaña a la derecha",
         moveTabUp: "Mover pestaña hacia arriba",

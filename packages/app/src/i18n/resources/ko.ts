@@ -3298,6 +3298,8 @@ export const ko: TranslationResources = {
         focusPaneRight: "오른쪽 창에 포커스",
         focusPaneUp: "위쪽 창에 포커스",
         focusPaneDown: "아래쪽 창에 포커스",
+        reorderTabLeft: "탭 순서를 왼쪽으로",
+        reorderTabRight: "탭 순서를 오른쪽으로",
         moveTabLeft: "탭을 왼쪽으로 이동",
         moveTabRight: "탭을 오른쪽으로 이동",
         moveTabUp: "탭을 위로 이동",

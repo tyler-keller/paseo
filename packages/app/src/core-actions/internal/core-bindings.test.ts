@@ -339,6 +339,24 @@ describe("keyboard-shortcuts", () => {
       action: "paseo/workspace.pane.move-tab.down",
     },
     {
+      name: "matches Option+Shift+I (types ˆ) to reorder the tab left on macOS",
+      event: { key: "ˆ", code: "KeyI", altKey: true, shiftKey: true },
+      context: { isMac: true },
+      action: "paseo/workspace.tab.reorder.left",
+    },
+    {
+      name: "matches Option+Shift+O (types Ø) to reorder the tab right from the message input",
+      event: { key: "Ø", code: "KeyO", altKey: true, shiftKey: true },
+      context: { isMac: true, focusScope: "message-input" },
+      action: "paseo/workspace.tab.reorder.right",
+    },
+    {
+      name: "matches Alt+Shift+O to reorder the tab right on non-mac",
+      event: { key: "O", code: "KeyO", altKey: true, shiftKey: true },
+      context: { isMac: false },
+      action: "paseo/workspace.tab.reorder.right",
+    },
+    {
       name: "matches Cmd+Shift+W to close pane on macOS",
       event: { key: "W", code: "KeyW", metaKey: true, shiftKey: true },
       context: { isMac: true },
